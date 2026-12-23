@@ -1,15 +1,27 @@
 from flask import Flask, jsonify, request, session
 from flask_cors import CORS
 import sqlite3
-from database import DB_PATH
+from database import DB_PATH, create_database
 from werkzeug.security import generate_password_hash, check_password_hash
 
 import secrets
+import os
 
 app = Flask(__name__)
-app.secret_key = secrets.token_hex(32)
+create_database()
+app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
+if os.environ.get("PRODUCTION") == "true":
+    app.config["SESSION_COOKIE_SECURE"] = True
+    app.config["SESSION_COOKIE_SAMESITE"] = "None"
+    app.config["SESSION_COOKIE_HTTPONLY"] = True
 
-CORS(app, origins=["http://localhost:5173"], supports_credentials=True)
+frontend_url = os.environ.get("FRONTEND_URL", "http://localhost:5173")
+
+CORS(
+    app,
+    origins=["http://localhost:5173", frontend_url],
+    supports_credentials=True
+)
 def get_db_connection():
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
