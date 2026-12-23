@@ -61,7 +61,7 @@ useEffect(() => {
   const loadSavedJobs = async () => {
     try {
       const response = await fetch(
-        'http://localhost:5001/saved-jobs',
+        'https://devhire-backend-1fg2.onrender.com/saved-jobs',
         {
           credentials: 'include',
         }
@@ -88,7 +88,7 @@ useEffect(() => {
   const checkSession = async () => {
     try {
       const response = await fetch(
-        'http://localhost:5001/me',
+        'https://devhire-backend-1fg2.onrender.com/me',
         {
           credentials: 'include',
         }
@@ -119,7 +119,7 @@ useEffect(() => {
   const loadAppliedJobs = async () => {
     try {
       const response = await fetch(
-        'http://localhost:5001/applied-jobs',
+        'https://devhire-backend-1fg2.onrender.com/applied-jobs',
         {
           credentials: 'include',
         }
@@ -170,8 +170,8 @@ const handleSaveJob = async (job) => {
   try {
     const response = await fetch(
       alreadySaved
-        ? `http://localhost:5001/saved-jobs/${job.id}`
-        : 'http://localhost:5001/saved-jobs',
+        ? `https://devhire-backend-1fg2.onrender.com/saved-jobs/${job.id}`
+        : 'https://devhire-backend-1fg2.onrender.com/saved-jobs',
       {
         method: alreadySaved ? 'DELETE' : 'POST',
         credentials: 'include',
@@ -210,7 +210,7 @@ const handleAuthSubmit = async (e) => {
 
   try {
     const response = await fetch(
-      `http://localhost:5001${endpoint}`,
+      `https://devhire-backend-1fg2.onrender.com${endpoint}`,
       {
         method: 'POST',
         credentials: 'include',
@@ -267,7 +267,7 @@ const handleSubmit = async (e) => {
 
   try {
     const response = await fetch(
-      'http://localhost:5001/applied-jobs',
+      'https://devhire-backend-1fg2.onrender.com/applied-jobs',
       {
         method: 'POST',
         headers: {
@@ -329,7 +329,7 @@ const handleSubmit = async (e) => {
       onClick={async () => {
   try {
     const response = await fetch(
-      'http://localhost:5001/logout',
+      'https://devhire-backend-1fg2.onrender.com/logout',
       {
         method: 'POST',
         credentials: 'include',
